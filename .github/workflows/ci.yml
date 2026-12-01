@@ -22,8 +22,11 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install ShellCheck
+        run: sudo apt-get install -y shellcheck
+
       - name: Lint dan unit test
-        run: ./ci.sh lint test
+        run: ./app-sentra/ci.sh lint test
 
   build-smoke:
     needs: lint-test
@@ -34,4 +37,4 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Build image dan smoke test
-        run: ./ci.sh build smoke
+        run: ./app-sentra/ci.sh build smoke
